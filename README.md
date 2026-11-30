@@ -255,3 +255,23 @@ One module for a year / one module per day inside year.
 | 23   	 | [TBD](aoc-2025/src/main/java/aoc/day23/README.md)                 |              |
 | 24   	 | [TBD](aoc-2025/src/main/java/aoc/day24/README.md)                 |              |
 | 25   	 | [TBD](aoc-2025/src/main/java/aoc/day25/README.md)                 |              |
+
+## [2026](aoc-2026/README.md)
+
+[![Days completed](https://img.shields.io/badge/Days%20completed-0-blue)](aoc-2026)
+[![Stars](https://img.shields.io/badge/⭐️-0-yellow)]()
+
+| Day 	  | Name 	                                          | Completion 	 |
+|:------:|:------------------------------------------------|:------------:|
+| 1   	  | [TBD](aoc-2026/src/main/java/aoc/day01/README.md) |              |
+| 2   	  | [TBD](aoc-2026/src/main/java/aoc/day02/README.md) |              |
+| 3   	  | [TBD](aoc-2026/src/main/java/aoc/day03/README.md) |              |
+| 4   	  | [TBD](aoc-2026/src/main/java/aoc/day04/README.md) |              |
+| 5   	  | [TBD](aoc-2026/src/main/java/aoc/day05/README.md) |              |
+| 6   	  | [TBD](aoc-2026/src/main/java/aoc/day06/README.md) |              |
+| 7   	  | [TBD](aoc-2026/src/main/java/aoc/day07/README.md) |              |
+| 8   	  | [TBD](aoc-2026/src/main/java/aoc/day08/README.md) |              |
+| 9   	  | [TBD](aoc-2026/src/main/java/aoc/day09/README.md) |              |
+| 10   	 | [TBD](aoc-2026/src/main/java/aoc/day10/README.md) |              |
+| 11   	 | [TBD](aoc-2026/src/main/java/aoc/day11/README.md) |              |
+| 12   	 | [TBD](aoc-2026/src/main/java/aoc/day12/README.md) |              |
