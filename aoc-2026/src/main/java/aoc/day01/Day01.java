@@ -27,7 +27,7 @@ public class Day01 extends Day2026 {
     @Override
     public Object part1() {
         return buildCounts().entrySet().stream()
-                .sorted(Map.Entry.<Long, Long>comparingByValue(Comparator.reverseOrder()))
+                .sorted(Map.Entry.comparingByValue(Comparator.reverseOrder()))
                 .limit(3)
                 .mapToLong(Map.Entry::getKey)
                 .reduce(1L, Math::multiplyExact);
