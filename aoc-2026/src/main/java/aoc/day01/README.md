@@ -60,3 +60,5 @@ This time, you'll need to identify the **three least common** IDs in the list. I
 Analyze your list of IDs again. **What do you get if you multiply together the three IDs which appear least often?**
 
 Your puzzle answer was `7919340`.
+
+![day01.png](day01.png)
