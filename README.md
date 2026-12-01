@@ -258,12 +258,12 @@ One module for a year / one module per day inside year.
 
 ## [2026](aoc-2026/README.md)
 
-[![Days completed](https://img.shields.io/badge/Days%20completed-0-blue)](aoc-2026)
-[![Stars](https://img.shields.io/badge/⭐️-0-yellow)]()
+[![Days completed](https://img.shields.io/badge/Days%20completed-1-blue)](aoc-2026)
+[![Stars](https://img.shields.io/badge/⭐️-2-yellow)]()
 
-| Day 	  | Name 	                                          | Completion 	 |
-|:------:|:------------------------------------------------|:------------:|
-| 1   	  | [TBD](aoc-2026/src/main/java/aoc/day01/README.md) |              |
+| Day 	  | Name 	                                                | Completion 	 |
+|:------:|:------------------------------------------------------|:------------:|
+| 1   	  | [Dusty Shed](aoc-2026/src/main/java/aoc/day01/README.md) |     ⭐️⭐      |
 | 2   	  | [TBD](aoc-2026/src/main/java/aoc/day02/README.md) |              |
 | 3   	  | [TBD](aoc-2026/src/main/java/aoc/day03/README.md) |              |
 | 4   	  | [TBD](aoc-2026/src/main/java/aoc/day04/README.md) |              |
