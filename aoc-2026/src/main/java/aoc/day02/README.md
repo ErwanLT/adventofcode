@@ -74,3 +74,5 @@ Here are a few more examples:
 Use the Elves' trick to rearrange the instructions in the program. Starting at a red waypoint, **what distance would the rearranged program cause the robot to travel?**
 
 Your puzzle answer was `6247`.
+
+![day02.png](day02.png)
