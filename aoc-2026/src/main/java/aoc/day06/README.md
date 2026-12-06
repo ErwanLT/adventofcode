@@ -51,3 +51,5 @@ In the above example, if you were to instead place the light with ID `1` at `11,
 Once the lighting system is correctly positioned, **what are the coordinates of the light with ID 2026?**
 
 Your puzzle answer was `34,52`.
+
+![day06.png](day06.png)
