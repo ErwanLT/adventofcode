@@ -46,18 +46,16 @@ public class Day08 extends Day2026 {
         long idx = index0Based;
         int l0 = seed.length();
         while (idx >= l0) {
-            long m = idx - l0; // offset within appended area
-            long n = stepFor(m); // 1-based step number
+            long m = idx - l0;
+            long n = stepFor(m);
             long blockStart = l0 + n * (n - 1) / 2;
-            long j = idx - blockStart; // offset inside block
-            // appended[j] = source[2*n - 2 - j]
+            long j = idx - blockStart;
             idx = 2 * n - 2 - j;
         }
         return seed.charAt((int) idx);
     }
 
     private long stepFor(long m) {
-        // Find n >= 1 such that n*(n-1)/2 <= m < n*(n+1)/2
         long n = (long) ((Math.sqrt(1.0 + 8.0 * (double) m) - 1.0) / 2.0);
         if (n < 1) {
             n = 1;
