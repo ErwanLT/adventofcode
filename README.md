@@ -258,8 +258,8 @@ One module for a year / one module per day inside year.
 
 ## [2026](aoc-2026/README.md)
 
-[![Days completed](https://img.shields.io/badge/Days%20completed-7-blue)](aoc-2026)
-[![Stars](https://img.shields.io/badge/⭐️-14-yellow)]()
+[![Days completed](https://img.shields.io/badge/Days%20completed-8-blue)](aoc-2026)
+[![Stars](https://img.shields.io/badge/⭐️-16-yellow)]()
 
 | Day 	  | Name 	                                                | Completion 	 |
 |:------:|:------------------------------------------------------|:------------:|
@@ -270,7 +270,7 @@ One module for a year / one module per day inside year.
 | 5   	  | [Rhythmic Factory](aoc-2026/src/main/java/aoc/day05/README.md) |     ⭐️⭐      |
 | 6   	  | [Obscured Airfield](aoc-2026/src/main/java/aoc/day06/README.md) |     ⭐️⭐      |
 | 7   	  | [Lava Flows](aoc-2026/src/main/java/aoc/day07/README.md) |     ⭐️⭐      |
-| 8   	  | [TBD](aoc-2026/src/main/java/aoc/day08/README.md) |              |
+| 8   	  | [Word Pass](aoc-2026/src/main/java/aoc/day08/README.md) |     ⭐️⭐      |
 | 9   	  | [TBD](aoc-2026/src/main/java/aoc/day09/README.md) |              |
 | 10   	 | [TBD](aoc-2026/src/main/java/aoc/day10/README.md) |              |
 | 11   	 | [TBD](aoc-2026/src/main/java/aoc/day11/README.md) |              |
