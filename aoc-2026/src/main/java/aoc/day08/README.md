@@ -105,3 +105,5 @@ The actual password start value you would need to use in this example is `100000
 Add `100000000000000` to your password start. **What is the new password?**
 
 Your puzzle answer was `mkbqphhbfmkbqpmv`.
+
+![day08.png](day08.png)
