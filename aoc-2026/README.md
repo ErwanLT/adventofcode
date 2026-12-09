@@ -2,8 +2,8 @@
 
 [![About](https://img.shields.io/badge/Advent%20of%20Code-2026-brightgreen)](https://adventofcode.com/2026/about)
 [![Language](https://img.shields.io/badge/Language-Java-orange)](https://www.java.com/)
-[![Days completed](https://img.shields.io/badge/Days%20completed-8-blue)]()
-[![Stars](https://img.shields.io/badge/⭐️-16-yellow)]()
+[![Days completed](https://img.shields.io/badge/Days%20completed-9-blue)]()
+[![Stars](https://img.shields.io/badge/⭐️-18-yellow)]()
 
 | Day 	  | Name 	                                     | Completion 	 |
 |:------:|:-------------------------------------------|:------------:|
@@ -15,7 +15,7 @@
 | 6   	  | [Obscured Airfield](src/main/java/aoc/day06/README.md)   |     ⭐️⭐      |
 | 7   	  | [Lava Flows](src/main/java/aoc/day07/README.md)   |     ⭐️⭐      |
 | 8   	  | [Word Pass](src/main/java/aoc/day08/README.md)   |     ⭐️⭐      |
-| 9   	  | [TBD](src/main/java/aoc/day09/README.md)   |              |
+| 9   	  | [Peaceful Parlor](src/main/java/aoc/day09/README.md)   |     ⭐️⭐      |
 | 10   	 | [TBD](src/main/java/aoc/day10/README.md)   |              |
 | 11   	 | [TBD](src/main/java/aoc/day11/README.md)   |              |
 | 12   	 | [TBD](src/main/java/aoc/day12/README.md)   |              |
