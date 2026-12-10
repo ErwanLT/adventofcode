@@ -258,8 +258,8 @@ One module for a year / one module per day inside year.
 
 ## [2026](aoc-2026/README.md)
 
-[![Days completed](https://img.shields.io/badge/Days%20completed-9-blue)](aoc-2026)
-[![Stars](https://img.shields.io/badge/⭐️-18-yellow)]()
+[![Days completed](https://img.shields.io/badge/Days%20completed-10-blue)](aoc-2026)
+[![Stars](https://img.shields.io/badge/⭐️-20-yellow)]()
 
 | Day 	  | Name 	                                                | Completion 	 |
 |:------:|:------------------------------------------------------|:------------:|
@@ -272,6 +272,6 @@ One module for a year / one module per day inside year.
 | 7   	  | [Lava Flows](aoc-2026/src/main/java/aoc/day07/README.md) |     ⭐️⭐      |
 | 8   	  | [Word Pass](aoc-2026/src/main/java/aoc/day08/README.md) |     ⭐️⭐      |
 | 9   	  | [Peaceful Parlor](aoc-2026/src/main/java/aoc/day09/README.md) |     ⭐️⭐      |
-| 10   	 | [TBD](aoc-2026/src/main/java/aoc/day10/README.md) |              |
+| 10   	 | [Icy Expanse](aoc-2026/src/main/java/aoc/day10/README.md) |     ⭐️⭐      |
 | 11   	 | [TBD](aoc-2026/src/main/java/aoc/day11/README.md) |              |
 | 12   	 | [TBD](aoc-2026/src/main/java/aoc/day12/README.md) |              |
