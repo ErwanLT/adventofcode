@@ -1,15 +1,9 @@
 package aoc.day12;
 
 import aoc.Day2026;
+import aoc.Pathfinding;
 
-import java.util.ArrayDeque;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.PriorityQueue;
-import java.util.Queue;
+import java.util.*;
 
 public class Day12 extends Day2026 {
 
@@ -22,23 +16,21 @@ public class Day12 extends Day2026 {
     private static final int[] DX = {0, 0, -1, 1};
     private static final int PORTS = 4;
 
-    private final Map<Character, Room> rooms = new HashMap<>();
-
     public Day12() {
         super(12, "Unfathomable Workshop");
-        parseRooms();
     }
 
     @Override
     public Object part1() {
-        Map<Character, long[]> distances = levelZeroDistances();
+        Map<Character, Room> rooms = parseRooms();
+        Map<Character, long[]> distances = levelZeroDistances(rooms);
         for (int level = 1; level <= 8; level++) {
-            distances = nextLevelDistances(distances);
+            distances = nextLevelDistances(distances, rooms);
         }
         return leftToRightDistance(rooms.get('T').recursive, distances);
     }
 
-    private Map<Character, long[]> levelZeroDistances() {
+    private Map<Character, long[]> levelZeroDistances(Map<Character, Room> rooms) {
         Map<Character, long[]> result = new HashMap<>();
         for (Map.Entry<Character, Room> entry : rooms.entrySet()) {
             result.put(entry.getKey(), computeMundaneDistances(entry.getValue().mundane));
@@ -63,34 +55,10 @@ public class Day12 extends Day2026 {
     }
 
     private long[][] bfs(char[][] grid, int startY, int startX) {
-        int n = grid.length;
-        long[][] dist = new long[n][n];
-        for (int y = 0; y < n; y++) {
-            Arrays.fill(dist[y], INF);
-        }
-        Queue<int[]> queue = new ArrayDeque<>();
-        dist[startY][startX] = 0;
-        queue.add(new int[]{startY, startX});
-
-        while (!queue.isEmpty()) {
-            int[] cur = queue.poll();
-            int y = cur[0];
-            int x = cur[1];
-            long nd = dist[y][x] + 1;
-            for (int dir = 0; dir < 4; dir++) {
-                int ny = y + DY[dir];
-                int nx = x + DX[dir];
-                if (ny < 0 || ny >= n || nx < 0 || nx >= n || grid[ny][nx] == '#' || dist[ny][nx] != INF) {
-                    continue;
-                }
-                dist[ny][nx] = nd;
-                queue.add(new int[]{ny, nx});
-            }
-        }
-        return dist;
+        return Pathfinding.bfsDistances(grid, startY, startX, c -> c != '#');
     }
 
-    private Map<Character, long[]> nextLevelDistances(Map<Character, long[]> childDistances) {
+    private Map<Character, long[]> nextLevelDistances(Map<Character, long[]> childDistances, Map<Character, Room> rooms) {
         Map<Character, long[]> result = new HashMap<>();
         for (Map.Entry<Character, Room> entry : rooms.entrySet()) {
             result.put(entry.getKey(), computeTemplateDistances(entry.getValue().recursive, childDistances));
@@ -139,7 +107,7 @@ public class Day12 extends Day2026 {
         int total = n * n * PORTS;
         long[] dist = new long[total];
         Arrays.fill(dist, INF);
-        PriorityQueue<long[]> pq = new PriorityQueue<>((a, b) -> Long.compare(a[0], b[0]));
+        PriorityQueue<long[]> pq = new PriorityQueue<>(Comparator.comparingLong(a -> a[0]));
 
         if (source >= 0) {
             dist[source] = 0;
@@ -175,9 +143,13 @@ public class Day12 extends Day2026 {
                 if (toPort == port) {
                     continue;
                 }
-                long nd = d + child[port * PORTS + toPort];
-                if (nd < dist[nodeId(y, x, toPort, n)]) {
-                    int toId = nodeId(y, x, toPort, n);
+                long edge = child[port * PORTS + toPort];
+                if (edge >= INF) {
+                    continue;
+                }
+                long nd = d + edge;
+                int toId = nodeId(y, x, toPort, n);
+                if (nd < dist[toId]) {
                     dist[toId] = nd;
                     pq.add(new long[]{nd, toId});
                 }
@@ -213,7 +185,8 @@ public class Day12 extends Day2026 {
         };
     }
 
-    private void parseRooms() {
+    private Map<Character, Room> parseRooms() {
+        Map<Character, Room> rooms = new HashMap<>();
         List<String> lines = dayStream().toList();
         int i = 0;
         while (i < lines.size()) {
@@ -246,6 +219,7 @@ public class Day12 extends Day2026 {
                 i++;
             }
         }
+        return rooms;
     }
 
     private boolean isMundaneRow(String row) {

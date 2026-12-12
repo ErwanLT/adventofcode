@@ -1,6 +1,7 @@
 package aoc.day10;
 
 import aoc.Day2026;
+import aoc.Pathfinding;
 import aoc.location.Loc;
 
 import java.util.ArrayDeque;
@@ -15,21 +16,18 @@ import java.util.Queue;
 
 public class Day10 extends Day2026 {
 
-    private static final long INF = Long.MAX_VALUE / 4;
+    private static final long INF = Long.MAX_VALUE;
     private static final int[] DX = {0, 0, -1, 1};
     private static final int[] DY = {-1, 1, 0, 0};
 
-    private final List<char[][]> regions;
-
     public Day10() {
         super(10, "Icy Expanse");
-        this.regions = parseRegions();
     }
 
     @Override
     public Object part1() {
         long product = 1;
-        for (char[][] region : regions) {
+        for (char[][] region : parseRegions()) {
             product *= minInstructions(region);
         }
         return product;
@@ -67,36 +65,7 @@ public class Day10 extends Day2026 {
     }
 
     private long[][] bfsDistances(char[][] grid, Loc start, int height, int width) {
-        long[][] dist = new long[height][width];
-        for (int y = 0; y < height; y++) {
-            Arrays.fill(dist[y], INF);
-        }
-
-        Queue<Loc> queue = new ArrayDeque<>();
-        queue.add(start);
-        dist[start.intY()][start.intX()] = 0;
-
-        while (!queue.isEmpty()) {
-            Loc current = queue.poll();
-            long nextDist = dist[current.intY()][current.intX()] + 1;
-            for (int dir = 0; dir < 4; dir++) {
-                int nx = current.intX() + DX[dir];
-                int ny = current.intY() + DY[dir];
-                if (nx < 0 || nx >= width || ny < 0 || ny >= height) {
-                    continue;
-                }
-                if (grid[ny][nx] == '#') {
-                    continue;
-                }
-                if (dist[ny][nx] != INF) {
-                    continue;
-                }
-                dist[ny][nx] = nextDist;
-                queue.add(new Loc(nx, ny));
-            }
-        }
-
-        return dist;
+        return Pathfinding.bfsDistances(grid, start.intY(), start.intX(), c -> c != '#');
     }
 
     private long minAssignment(long[][] distances, int robotCount, int shelterCount) {
@@ -171,7 +140,7 @@ public class Day10 extends Day2026 {
     @Override
     public Object part2() {
         long product = 1;
-        for (char[][] region : regions) {
+        for (char[][] region : parseRegions()) {
             product *= minBroadcastInstructions(region);
         }
         return product;
@@ -310,16 +279,7 @@ public class Day10 extends Day2026 {
         return state;
     }
 
-    private static final class Node {
-        final long key;
-        final int g;
-        final int f;
-
-        Node(long key, int g, int f) {
-            this.key = key;
-            this.g = g;
-            this.f = f;
-        }
+    private record Node(long key, int g, int f) {
     }
 
     private List<Component> components(char[][] grid) {
@@ -359,10 +319,7 @@ public class Day10 extends Day2026 {
     }
 
     private Component buildComponent(char[][] grid, List<Loc> cells) {
-        cells.sort((a, b) -> {
-            int cmp = Long.compare(a.y, b.y);
-            return cmp != 0 ? cmp : Long.compare(a.x, b.x);
-        });
+        cells.sort(Comparator.comparingLong((Loc a) -> a.y).thenComparingLong(a -> a.x));
 
         Map<Long, Integer> indexByPos = new HashMap<>();
         for (int i = 0; i < cells.size(); i++) {
@@ -416,25 +373,4 @@ public class Day10 extends Day2026 {
         }
     }
 
-    private static final class StateKey {
-        final int[] state;
-        final int hash;
-
-        StateKey(int[] state) {
-            this.state = state.clone();
-            this.hash = Arrays.hashCode(this.state);
-        }
-
-        @Override
-        public boolean equals(Object o) {
-            if (this == o) return true;
-            if (!(o instanceof StateKey other)) return false;
-            return Arrays.equals(state, other.state);
-        }
-
-        @Override
-        public int hashCode() {
-            return hash;
-        }
-    }
 }

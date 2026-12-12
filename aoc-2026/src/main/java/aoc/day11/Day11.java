@@ -8,11 +8,8 @@ import java.util.List;
 
 public class Day11 extends Day2026 {
 
-    private final List<String> instructions;
-
     public Day11() {
         super(11, "Sprawling Warehouse");
-        this.instructions = dayStream().toList();
     }
 
     @Override
@@ -22,7 +19,7 @@ public class Day11 extends Day2026 {
 
     private long run(long initialAcc) {
         long acc = initialAcc;
-        for (String line : instructions) {
+        for (String line : dayStream().toList()) {
             if (line.isBlank()) {
                 continue;
             }
@@ -74,7 +71,7 @@ public class Day11 extends Day2026 {
 
     @Override
     public Object part2() {
-        List<Instruction> program = instructions.stream()
+        List<Instruction> program = dayStream()
                 .filter(line -> !line.isBlank())
                 .map(this::parseInstruction)
                 .toList();
