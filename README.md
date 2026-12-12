@@ -258,8 +258,8 @@ One module for a year / one module per day inside year.
 
 ## [2026](aoc-2026/README.md)
 
-[![Days completed](https://img.shields.io/badge/Days%20completed-11-blue)](aoc-2026)
-[![Stars](https://img.shields.io/badge/⭐️-22-yellow)]()
+[![Days completed](https://img.shields.io/badge/Days%20completed-12-blue)](aoc-2026)
+[![Stars](https://img.shields.io/badge/⭐️-24-yellow)]()
 
 | Day 	  | Name 	                                                | Completion 	 |
 |:------:|:------------------------------------------------------|:------------:|
@@ -274,4 +274,4 @@ One module for a year / one module per day inside year.
 | 9   	  | [Peaceful Parlor](aoc-2026/src/main/java/aoc/day09/README.md) |     ⭐️⭐      |
 | 10   	 | [Icy Expanse](aoc-2026/src/main/java/aoc/day10/README.md) |     ⭐️⭐      |
 | 11   	 | [Sprawling Warehouse](aoc-2026/src/main/java/aoc/day11/README.md) |     ⭐️⭐      |
-| 12   	 | [TBD](aoc-2026/src/main/java/aoc/day12/README.md) |              |
+| 12   	 | [Unfathomable Workshop](aoc-2026/src/main/java/aoc/day12/README.md) |     ⭐️⭐      |
